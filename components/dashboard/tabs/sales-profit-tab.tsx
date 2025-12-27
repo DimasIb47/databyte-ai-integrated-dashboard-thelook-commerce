@@ -53,7 +53,7 @@ export function SalesProfitTab({ data }: SalesProfitTabProps) {
                                 <Tooltip
                                     cursor={{ fill: 'transparent' }}
                                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                                    formatter={(value: number) => [`$${value.toLocaleString()}`, 'Amount']}
+                                    formatter={(value: any) => [`$${Number(value).toLocaleString()}`, 'Amount']}
                                 />
                                 <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={40}>
                                     {waterfallData.map((entry, index) => (
