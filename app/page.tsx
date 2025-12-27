@@ -1,14 +1,19 @@
 import { DynamicDashboardShell } from "@/components/dashboard/dynamic-dashboard-shell";
 
+import { getDashboardMetrics } from "@/lib/metrics";
+
 async function getData(searchParams: any) {
   try {
-    const query = new URLSearchParams(searchParams).toString();
-    const res = await fetch(`http://localhost:3000/api/dashboard-metrics?${query}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch data');
-    const json = await res.json();
-    return json.data;
+    const params = new URLSearchParams(searchParams);
+    const range = params.get('range') || 'last_30_days';
+    const geo = params.get('geo') || 'all_geo';
+    const channel = params.get('channel') || 'all_channels';
+
+    // Call BigQuery directly on the server (no fetch)
+    const data = await getDashboardMetrics(range, geo, channel);
+    return data;
   } catch (e) {
-    console.error(e);
+    console.error("Data Load Error:", e);
     return null;
   }
 }
