@@ -84,7 +84,7 @@ export function FulfillmentTab({ data }: FulfillmentTabProps) {
                                 <Tooltip
                                     cursor={{ fill: 'transparent' }}
                                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                                    formatter={(value: number) => [`${value.toFixed(1)} hrs`, 'Duration']}
+                                    formatter={(value: any) => [`${Number(value).toFixed(1)} hrs`, 'Duration']}
                                 />
                                 <Bar dataKey="hours" radius={[4, 4, 0, 0]} barSize={60}>
                                     {processData.map((entry, index) => (
